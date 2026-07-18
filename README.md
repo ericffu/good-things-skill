@@ -26,25 +26,69 @@
 
 这个 skill 是标准的 Agent Skill 目录格式（`SKILL.md` + `references/` + `scripts/`），本身只依赖 Python 3 标准库，不需要安装任何依赖。
 
+### 方式一：甩给 AI，让它自己装（推荐）
+
+把下面这一整段复制粘贴发给你正在用的 AI 编程助手——不管是 Cursor、Claude Code、Codex 还是其他任何支持 skill 机制的工具，它会自己判断装在哪、怎么装，不需要你手动敲命令：
+
+```text
+请帮我安装一个 Agent Skill，名字是 "good-things"（每日好事记录 + 打卡墙可视化），
+源码在 https://github.com/ericffu/good-things-skill 。请按下面的步骤自己执行完，
+不用每一步都跟我确认：
+
+1. 获取源码，按你的能力任选一种：
+   - 有 git：git clone https://github.com/ericffu/good-things-skill.git 到一个临时目录
+   - 没有 git 但能跑 shell：
+     curl -L https://github.com/ericffu/good-things-skill/archive/refs/heads/main.tar.gz -o /tmp/gts.tar.gz
+     && tar -xzf /tmp/gts.tar.gz -C /tmp
+   - 只有文件读写/网页抓取工具、没有 shell：直接分别拉取下面三个文件的内容，
+     按相同的相对路径写到本地（保留 good-things/ 这个根文件夹名）：
+     - https://raw.githubusercontent.com/ericffu/good-things-skill/main/good-things/SKILL.md
+     - https://raw.githubusercontent.com/ericffu/good-things-skill/main/good-things/references/data-model-and-workflow.md
+     - https://raw.githubusercontent.com/ericffu/good-things-skill/main/good-things/scripts/build.py
+
+2. 判断你自己（当前这个工具）的 skill 目录该放哪，按优先级选一个：
+   - 如果你是 Cursor：默认装个人级 ~/.cursor/skills/good-things/；
+     如果我明确说"只在这个项目用"，就装到 <当前项目根目录>/.cursor/skills/good-things/
+   - 如果你是其他支持 Agent Skill / SKILL.md 规范的工具：用你自己平台约定的 skills 目录
+     （通常在用户目录下，类似 ~/.<你的工具名>/skills/）
+   - 如果完全不确定自己的约定：就装到当前项目根目录下的 .cursor/skills/good-things/，
+     这样最安全，不会影响系统里其他项目
+
+3. 把源码里的 good-things/ 文件夹（含 SKILL.md、references/、scripts/build.py）
+   完整复制到第 2 步定的目标路径，文件夹名保持叫 good-things
+
+4. 自检：目标路径下应有 SKILL.md、references/data-model-and-workflow.md、
+   scripts/build.py 三个文件；可以跑
+   python3 -c "import ast; ast.parse(open('scripts/build.py').read())"
+   确认脚本没有语法问题
+
+5. 清理第 1 步用到的临时文件/目录
+
+6. 最后告诉我：具体装到了哪个路径。装好之后我就可以直接对你说
+   "记一条好事" / "打卡" 来触发这个 skill 了。
+```
+
+### 方式二：自己动手
+
 ```bash
 git clone https://github.com/ericffu/good-things-skill.git
 ```
 
-**装成个人 skill（推荐，所有项目通用）**，以 Cursor 为例：
+装成个人 skill（推荐，所有项目通用），以 Cursor 为例：
 
 ```bash
 mkdir -p ~/.cursor/skills
 cp -r good-things-skill/good-things ~/.cursor/skills/good-things
 ```
 
-**只想在某一个项目里用**，装成项目 skill：
+只想在某一个项目里用，装成项目 skill：
 
 ```bash
 mkdir -p /path/to/your-project/.cursor/skills
 cp -r good-things-skill/good-things /path/to/your-project/.cursor/skills/good-things
 ```
 
-**其他支持 Agent Skills 规范的工具**：把 `good-things/` 整个文件夹复制到该工具约定的 skills 目录下即可，具体路径请参考对应工具自己的文档。
+其他支持 Agent Skills 规范的工具：把 `good-things/` 整个文件夹复制到该工具约定的 skills 目录下即可，具体路径请参考对应工具自己的文档。
 
 ## 使用
 
