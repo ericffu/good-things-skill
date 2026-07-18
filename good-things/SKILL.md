@@ -12,6 +12,18 @@ agent_created: true
 
 「记一条」「好事」「记录好事」「记个好事」「打卡」「好事记录」
 
+## 展示 dashboard.html 的方式（关键！）
+
+任何需要"展示 dashboard.html"的步骤，优先直接用系统命令在浏览器里打开这个文件，而不是截图或用 present_files：
+
+- macOS：`open 好事记录/dashboard.html`
+- Linux：`xdg-open 好事记录/dashboard.html`
+- Windows：`start 好事记录/dashboard.html`
+
+只有当前 agent 完全没有 shell 执行能力时，才退回用 present_files 展示文件，或者把路径告诉用户让其自己打开。
+
+下文所有"展示 dashboard.html"都指这个动作。
+
 ## 首次初始化（关键！）
 
 **每次 skill 触发时，必须先检查是否已初始化。**
@@ -37,7 +49,7 @@ agent_created: true
    cd 好事记录/ && python3 build.py
   ```
 5. **展示初始化结果**
-  用 present_files 展示 `好事记录/dashboard.html`，并告知用户：
+  打开 `好事记录/dashboard.html`，并告知用户：
   > "打卡墙已创建！现在可以开始记第一条好事了。"
 
 初始化完成后，按下面的正常工作流继续（如果用户是来新增记录的，直接走新增流程）。
@@ -57,7 +69,7 @@ agent_created: true
 3. image 设为 null
 4. 读取 `好事记录/moments.json`，追加新条目到 moments 数组末尾
 5. 运行 build.py（在 `好事记录/` 目录下）重新生成 MD + HTML
-6. 用 present_files 展示 `好事记录/dashboard.html`
+6. 打开 `好事记录/dashboard.html`
 
 
 
@@ -71,7 +83,7 @@ agent_created: true
 4. moments.json image 字段写相对路径 `images/YYYY-MM-DD-关键词.jpg`
 5. 追加到 moments.json
 6. 运行 build.py
-7. present_files 展示 dashboard.html
+7. 打开 dashboard.html
 
 
 
@@ -81,7 +93,7 @@ agent_created: true
 
 ### 4. 仅查看
 
-用户说「看看打卡墙」或「看看好事记录」：直接用 present_files 展示 `好事记录/dashboard.html`，不需要重新 build（除非数据有变）。
+用户说「看看打卡墙」「看看好事记录」「看看好事」：直接打开 `好事记录/dashboard.html`，不需要重新 build（除非数据有变）。
 
 ## 数据格式
 
